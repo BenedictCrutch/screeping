@@ -9,14 +9,13 @@ var genericBuilder = {
             creep.memory.building = true;
         }
         if (creep.memory.building) {
-            var buildSites = creep.room.find(FIND_CONSTRUCTION_SITES);
-            if (buildSites.length > 0) { //build
-                if (creep.build(buildSites[0]) == ERR_NOT_IN_RANGE) {
-                    creep.moveTo(buildSites[0]);
-                } else {
-                    genericUpgrader.run(creep)
+            var buildSites = creep.pos.findClosestByPath(FIND_CONSTRUCTION_SITES);
+            if (buildSites) { //build
+                if (creep.build(buildSites) == ERR_NOT_IN_RANGE) {
+                    creep.moveTo(buildSites);
                 }
             } else {
+                creep.memory.upgrading = false;
                 genericUpgrader.run(creep);
             }
         }
@@ -31,7 +30,7 @@ var genericBuilder = {
                     creep.moveTo(storageSpots);
                 }
             } else {
-                genericUpgrader.run(creeps);
+                genericUpgrader.run(creep);
             }
         }
     }

@@ -9,17 +9,19 @@ var genericRepairer = {
             creep.memory.repairing = true;
         }
         if (creep.memory.repairing) {
-            var myStructures = creep.room.find(FIND_STRUCTURES, {
+            var myStructures = creep.pos.findClosestByPath(FIND_STRUCTURES, {
                 filter: (structure) => structure.hits < structure.hitsMax
             });
-            if (myStructures.length > 0) { //repair
+            if (myStructures) { //repair
                 creep.memory.idle = false;
-                if (creep.repair(myStructures[0]) == ERR_NOT_IN_RANGE) {
-                    creep.moveTo(myStructures[0]); 
+                if (creep.repair(myStructures) == ERR_NOT_IN_RANGE) {
+                    creep.moveTo(myStructures); 
                 }
             } else {
                 creep.memory.idle = true;
+                creep.memory.building = false;
                 genericBuilder.run(creep);
+                return;
             }
         }
         if (!creep.memory.repairing) {
