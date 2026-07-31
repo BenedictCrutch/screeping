@@ -1,3 +1,5 @@
+var genericUpgrader = require("generic.Upgrader"); // Game.spawns['Spawn'].spawnCreep([WORK,CARRY,MOVE], "Newbotty", {memory: {role: 'genericUpgrading', upgrading: false}});
+
 var genericBuilder = {
     run: function(creep) {
         if (creep.store.getUsedCapacity() == 0) {
@@ -8,16 +10,14 @@ var genericBuilder = {
         }
         if (creep.memory.building) {
             var buildSites = creep.room.find(FIND_CONSTRUCTION_SITES);
-            var myStructures = creep.room.find(FIND_STRUCTURES);
             if (buildSites.length > 0) { //build
                 if (creep.build(buildSites[0]) == ERR_NOT_IN_RANGE) {
                     creep.moveTo(buildSites[0]);
+                } else {
+                    genericUpgrader.run(creep)
                 }
-            }
-            if (myStructures.length > 0) { //repair
-                if (creep.build(myStructures[0]) == ERR_NOT_IN_RANGE) {
-                    creep.moveTo(myStructures[0]); 
-                }
+            } else {
+                genericUpgrader.run(creep);
             }
         }
         if (!creep.memory.building) {
@@ -30,6 +30,8 @@ var genericBuilder = {
                 if (creep.withdraw(storageSpots, RESOURCE_ENERGY, creep.store.getFreeCapacity()) == ERR_NOT_IN_RANGE) {
                     creep.moveTo(storageSpots);
                 }
+            } else {
+                genericUpgrader.run(creeps);
             }
         }
     }

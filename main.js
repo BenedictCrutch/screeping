@@ -4,6 +4,8 @@ var genericRepairer = require("generic.Repairer"); // Game.spawns['Spawn'].spawn
 var genericUpgrader = require("generic.Upgrader"); // Game.spawns['Spawn'].spawnCreep([WORK,CARRY,MOVE], "Newbotty", {memory: {role: 'genericUpgrading', upgrading: false}});
 var genericHauler = require("generic.Hauler"); // Game.spawns['Spawn'].spawnCreep([WORK,CARRY,MOVE], "Newbotty", {memory: {role: 'genericHauling'});
 
+var names = ["Franco", "Barbi", "Il Bambino", "Leland", "Coyle", "Gooseberry", "Arora", "Otto", "Kress"]
+
 module.exports.loop = function () {
     
     for(var name in Memory.creeps) {
@@ -17,30 +19,36 @@ module.exports.loop = function () {
     var genericRepairerCreeps = _.filter(Game.creeps, (creep) => creep.memory.role == "genericRepairer");
     var genericUpgraderCreeps = _.filter(Game.creeps, (creep) => creep.memory.role == "genericUpgrader");
     var genericHaulerCreeps = _.filter(Game.creeps, (creep) => creep.memory.role == "genericHauler");
-    
+
+    function nameConstructor(type) {
+        var newNames = _.filter(names, (name) => !Game.creeps[type + " " + name])
+        var name = (type + " " + newNames[Math.floor(Math.random() * newNames.length)])
+        return name;
+    } 
+
     if (genericHarvesterCreeps.length < 2) {
-        var botName = ("genericHarvester" + Game.time);
-        Game.spawns['Spawn'].spawnCreep([WORK, WORK ,CARRY,MOVE], botName, {memory: {role: 'genericHarvester', idle: false}});;
+        var botName = nameConstructor("Harvester");
+        Game.spawns['Spawn'].spawnCreep([WORK, WORK, WORK, WORK ,CARRY, MOVE ,MOVE], botName, {memory: {role: 'genericHarvester', idle: false}});;
     }
 
     if (genericHaulerCreeps.length < 1) {
-        var botName = ("genericHauler" + Game.time);
-        Game.spawns['Spawn'].spawnCreep([WORK, WORK ,CARRY,MOVE], botName, {memory: {role: 'genericHauler', idle: false}});;
+        var botName = nameConstructor("Hauler");
+        Game.spawns['Spawn'].spawnCreep([WORK, WORK ,CARRY, CARRY, CARRY, CARRY ,MOVE, MOVE], botName, {memory: {role: 'genericHauler', hauling: false, idle: false}});;
     }
     
-    if (genericBuilderCreeps.length < 1) {
-        var botName = ("genericBuilder" + Game.time);
+    if (genericBuilderCreeps.length < 0) {
+        var botName = nameConstructor("Builder");
         Game.spawns['Spawn'].spawnCreep([WORK, WORK ,CARRY,MOVE], botName, {memory: {role: 'genericBuilder', building: false, idle: false}});;
     }
     
-    if (genericRepairerCreeps.length < 1) {
-        var botName = ("genericRepairer" + Game.time);
-        Game.spawns['Spawn'].spawnCreep([WORK,CARRY,MOVE], botName, {memory: {role: 'genericRepairer', repairing: false, idle: false}});;
+    if (genericRepairerCreeps.length < 2) {
+        var botName = nameConstructor("Repairer");
+        Game.spawns['Spawn'].spawnCreep([WORK, WORK, WORK, CARRY, CARRY, CARRY,MOVE, MOVE], botName, {memory: {role: 'genericRepairer', repairing: false, idle: false}});;
     }
 
     if (genericUpgraderCreeps.length < 1) {
-        var botName = ("genericUpgrader" + Game.time);
-        Game.spawns['Spawn'].spawnCreep([WORK,CARRY,MOVE], botName, {memory: {role: 'genericUpgrader', upgrading: false, idle: false}});;
+        var botName = nameConstructor("Upgrader");
+        Game.spawns['Spawn'].spawnCreep([WORK, WORK, WORK ,CARRY, CARRY, CARRY ,MOVE, MOVE], botName, {memory: {role: 'genericUpgrader', upgrading: false, idle: false}});;
     }
     
     for (var name in Game.creeps) {
