@@ -2,6 +2,7 @@ var genericHarvester = require("generic.Harvester"); // Game.spawns['Spawn'].spa
 var genericBuilder = require("generic.Builder"); // Game.spawns['Spawn'].spawnCreep([WORK,CARRY,MOVE], "Newbotty", {memory: {role: 'genericBuilder', building: false}});
 var genericRepairer = require("generic.Repairer"); // Game.spawns['Spawn'].spawnCreep([WORK,CARRY,MOVE], "Newbotty", {memory: {role: 'genericRepairer', repairing: false}});
 var genericUpgrader = require("generic.Upgrader"); // Game.spawns['Spawn'].spawnCreep([WORK,CARRY,MOVE], "Newbotty", {memory: {role: 'genericUpgrading', upgrading: false}});
+var genericHauler = require("generic.Hauler"); // Game.spawns['Spawn'].spawnCreep([WORK,CARRY,MOVE], "Newbotty", {memory: {role: 'genericHauling'});
 
 module.exports.loop = function () {
     
@@ -15,10 +16,16 @@ module.exports.loop = function () {
     var genericHarvesterCreeps = _.filter(Game.creeps, (creep) => creep.memory.role == "genericHarvester");
     var genericRepairerCreeps = _.filter(Game.creeps, (creep) => creep.memory.role == "genericRepairer");
     var genericUpgraderCreeps = _.filter(Game.creeps, (creep) => creep.memory.role == "genericUpgrader");
+    var genericHaulerCreeps = _.filter(Game.creeps, (creep) => creep.memory.role == "genericHauler");
     
-    if (genericHarvesterCreeps.length < 3) {
+    if (genericHarvesterCreeps.length < 2) {
         var botName = ("genericHarvester" + Game.time);
         Game.spawns['Spawn'].spawnCreep([WORK, WORK ,CARRY,MOVE], botName, {memory: {role: 'genericHarvester', idle: false}});;
+    }
+
+    if (genericHaulerCreeps.length < 1) {
+        var botName = ("genericHauler" + Game.time);
+        Game.spawns['Spawn'].spawnCreep([WORK, WORK ,CARRY,MOVE], botName, {memory: {role: 'genericHauler', idle: false}});;
     }
     
     if (genericBuilderCreeps.length < 1) {
@@ -49,6 +56,9 @@ module.exports.loop = function () {
         }
         if (creep.memory.role == 'genericUpgrader') {
             genericUpgrader.run(creep)
+        }
+        if (creep.memory.role == 'genericHauler') {
+            genericHauler.run(creep)
         }
     }
 }
